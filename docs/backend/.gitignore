@@ -7,3 +7,7 @@ __pycache__/
 
 # Variabili ambiente e credenziali
 .env
+
+# Referti caricati (dati sanitari)
+archivio_referti/
+*.pdf
