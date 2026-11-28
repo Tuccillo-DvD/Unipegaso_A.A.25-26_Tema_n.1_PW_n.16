@@ -3,7 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from database import get_db
-from routers import esami, medici, specializzazioni, autenticazione, utenti
+from routers import esami, medici, specializzazioni, autenticazione, utenti, prenotazioni
 
 app = FastAPI(title="Piattaforma Centro Polidiagnostico Pio X")
 app.include_router(esami.router)
@@ -11,6 +11,7 @@ app.include_router(medici.router)
 app.include_router(specializzazioni.router)
 app.include_router(autenticazione.router)
 app.include_router(utenti.router)
+app.include_router(prenotazioni.router)
 
 @app.get("/salute")
 def salute():
