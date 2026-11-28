@@ -54,3 +54,15 @@ def mie_prenotazioni(
         return prenotazione_service.elenco_mie_prenotazioni(db, utente)
     except ErroreServizio as errore:
         raise _errore_http(errore)
+
+@router.post("/{id_prenotazione}/annulla", response_model=PrenotazioneRead)
+def annulla_prenotazione(
+    id_prenotazione: int,
+    db: Session = Depends(get_db),
+    utente: Utente = Depends(richiedi_ruoli("PAZIENTE", "SEGRETERIA")),
+):
+    """Annulla una prenotazione confermata e futura"""
+    try:
+        return prenotazione_service.annulla_prenotazione(db, id_prenotazione, utente)
+    except ErroreServizio as errore:
+        raise _errore_http(errore)

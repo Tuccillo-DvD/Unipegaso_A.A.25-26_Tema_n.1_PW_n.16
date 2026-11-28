@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 
 from modelli import Esame, Medico, Paziente, Prenotazione, Turno, Utente
@@ -123,3 +123,33 @@ def elenco_mie_prenotazioni(db: Session, utente: Utente) -> list[Prenotazione]:
     else:
         raise NonPermesso("Questo ruolo non ha prenotazioni personali")
     return list(db.scalars(query).all())
+
+def annulla_prenotazione(
+    db: Session, id_prenotazione: int, utente: Utente
+) -> Prenotazione:
+    """Annulla una prenotazione confermata e non ancora iniziata"""
+    prenotazione = db.get(Prenotazione, id_prenotazione, with_for_update=True)
+
+    # Per un paziente, la prenotazione di un altro risulta inesistente
+    if prenotazione is None or (
+        utente.ruolo == "PAZIENTE" and prenotazione.id_paziente != utente.id_utente
+    ):
+        raise NonTrovato("Prenotazione non trovata")
+
+    if prenotazione.stato != "CONFERMATA":
+        raise Conflitto(
+            f"La prenotazione non è annullabile (stato attuale: {prenotazione.stato})"
+        )
+
+    inizio = datetime.combine(prenotazione.data_appuntamento, prenotazione.ora_inizio)
+    if inizio <= datetime.now():
+        raise RegolaViolata(
+            "Non si può annullare una prenotazione già iniziata o passata"
+        )
+
+    # Il vincolo del database richiede che stato e data cambino insieme
+    prenotazione.stato = "ANNULLATA"
+    prenotazione.data_annullamento = func.now()
+    db.commit()
+    db.refresh(prenotazione)
+    return prenotazione
