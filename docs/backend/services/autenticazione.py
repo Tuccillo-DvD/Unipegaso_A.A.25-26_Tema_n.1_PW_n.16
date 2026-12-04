@@ -3,11 +3,13 @@ from typing import Optional
 
 import jwt
 from passlib.context import CryptContext
-from sqlalchemy import select
+from sqlalchemy import select, func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from config import settings
-from modelli import Utente
+from modelli import Utente, Paziente
+from schemi.autenticazione import RegistrazioneCreate
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
@@ -48,3 +50,89 @@ def crea_token_accesso(utente: Utente) -> str:
         settings.SECRET_KEY.get_secret_value(),
         algorithm=settings.JWT_ALGORITHM,
     )
+
+
+class RegistrazioneDuplicata(Exception):
+    pass
+
+
+class ErroreRegistrazione(Exception):
+    pass
+
+
+def registra_paziente(
+    db: Session,
+    dati: RegistrazioneCreate,
+) -> Utente:
+    """Crea un nuovo account con ruolo PAZIENTE"""
+
+    # Controllo dell'unicità dell'email
+    email_esistente = db.scalars(
+        select(Utente).where(
+            func.lower(Utente.email) == dati.email
+        )
+    ).first()
+
+    if email_esistente is not None:
+        raise RegistrazioneDuplicata(
+            "Email già registrata"
+        )
+
+    # Controllo dell'unicità del codice fiscale
+    codice_fiscale_esistente = db.scalars(
+        select(Paziente).where(
+            func.upper(Paziente.codice_fiscale)
+            == dati.codice_fiscale
+        )
+    ).first()
+
+    if codice_fiscale_esistente is not None:
+        raise RegistrazioneDuplicata(
+            "Codice fiscale già registrato"
+        )
+
+    # Generazione dell'hash della password
+    password_hash = pwd_context.hash(dati.password)
+
+    try:
+
+        utente = Utente(
+            nome=dati.nome,
+            cognome=dati.cognome,
+            email=dati.email,
+            password_hash=password_hash,
+            ruolo="PAZIENTE",
+            telefono=dati.telefono,
+            data_creazione=datetime.now(),
+            attivo=True,
+        )
+
+        db.add(utente)
+        db.flush()
+
+        paziente = Paziente(
+            id_paziente=utente.id_utente,
+            codice_fiscale=dati.codice_fiscale,
+            data_nascita=dati.data_nascita,
+            indirizzo=dati.indirizzo,
+        )
+
+        db.add(paziente)
+
+        db.commit()
+
+    except IntegrityError as errore:
+        db.rollback()
+
+        if getattr(errore.orig, "pgcode", None) == "23505":
+            raise RegistrazioneDuplicata(
+                "Email o codice fiscale già registrati"
+            ) from errore
+
+        raise ErroreRegistrazione(
+            "Impossibile completare la registrazione"
+        ) from errore
+
+    db.refresh(utente)
+
+    return utente

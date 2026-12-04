@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime, time
 from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict
@@ -18,3 +18,42 @@ class UtenteRead(BaseModel):
     attivo: bool
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class PazienteRead(BaseModel):
+    id_paziente: int
+    nome: str
+    cognome: str
+    email: str
+    telefono: Optional[str] = None
+    codice_fiscale: str
+    data_nascita: date
+    indirizzo: Optional[str] = None
+    attivo: bool
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class PazienteMedicoRead(BaseModel):
+    id_paziente: int
+    nome: str
+    cognome: str
+    data_nascita: date
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class PrenotazioneMedicoRead(BaseModel):
+    id_prenotazione: int
+    id_esame: int
+    nome_esame: str
+    data_appuntamento: date
+    ora_inizio: time
+    ora_fine: time
+    stato: str
+
+
+class PazienteMedicoDettaglioRead(PazienteMedicoRead):
+    prenotazioni_attive: list[PrenotazioneMedicoRead]
+    prenotazioni_passate: list[PrenotazioneMedicoRead]
+
