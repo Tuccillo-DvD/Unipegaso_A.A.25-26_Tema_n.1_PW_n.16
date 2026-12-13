@@ -1,0 +1,474 @@
+/* Riepilogo dei referti */
+.referti-riepilogo {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+.referti-icona {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.referti-riservatezza {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.referti-riservatezza h3 {
+    font-size: 19px;
+}
+
+.referti-riservatezza p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+/* Ricerca dei referti */
+.referti-filtri {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--spacing-md);
+}
+
+.referti-filtri .form-group {
+    margin-bottom: 0;
+}
+
+.referti-filtri .btn {
+    min-height: 48px;
+}
+
+.referti-risultati {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* Griglia dei referti */
+.griglia-referti {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+
+/* Scheda del singolo referto */
+.scheda-referto {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.scheda-referto:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* Intestazione del referto */
+.scheda-referto-intestazione {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.scheda-referto-icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: var(--radius-md);
+}
+
+.scheda-referto-titolo {
+    flex: 1;
+    min-width: 0;
+}
+
+.scheda-referto-titolo span {
+    display: block;
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+.scheda-referto-titolo h2 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.referto-formato {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+}
+
+
+/* Informazioni del referto */
+.scheda-referto-dati {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    flex: 1;
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+.scheda-referto-dati > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    font-size: 14px;
+}
+
+.scheda-referto-dati svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.scheda-referto-dati span {
+    color: var(--color-text-muted);
+}
+
+.scheda-referto-dati strong {
+    color: var(--color-secondary);
+    margin-left: auto;
+    text-align: right;
+}
+
+.scheda-referto > .btn {
+    margin-top: auto;
+}
+
+
+/* Informazioni sulla riservatezza */
+.referti-nota {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-md);
+}
+
+.referti-nota > svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.referti-nota h3 {
+    font-size: 16px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.referti-nota p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* Responsive design */
+@media (max-width: 1200px) {
+
+    .griglia-referti {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .referti-filtri {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .referti-riepilogo {
+        grid-template-columns: 1fr;
+    }
+
+    .scheda-referto-intestazione {
+        flex-wrap: wrap;
+    }
+
+    .scheda-referto-titolo h2 {
+        font-size: 17px;
+    }
+
+    .scheda-referto-dati strong {
+        margin-left: 0;
+        width: 100%;
+        text-align: left;
+        padding-left: 27px;
+    }
+
+}
+
+
+
+
+/* Statistiche */
+.referti-da-caricare {
+    background-color: #fff7ed;
+    color: #c2410c;
+}
+
+
+/* Selezione della prenotazione */
+.referti-medico-selezione {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.referti-medico-selezione > .btn {
+    align-self: flex-start;
+}
+
+.referti-medico-selezione .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.referti-medico-filtri {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.referti-medico-selezione select {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* Dettaglio della prestazione */
+.referti-medico-dati {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.referti-medico-dati > div {
+    display: grid;
+    grid-template-columns:
+        24px
+        minmax(0, 1fr);
+    gap: var(--spacing-xs) var(--spacing-sm);
+    padding: var(--spacing-md);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.referti-medico-dati svg {
+    grid-row: span 2;
+    color: var(--color-primary);
+}
+
+.referti-medico-dati span {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.referti-medico-dati strong {
+    grid-column: 2;
+    font-size: 16px;
+    color: var(--color-secondary);
+    overflow-wrap: anywhere;
+}
+
+
+/* Modulo di caricamento */
+.referti-medico-modulo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+
+/* Zona di selezione del documento */
+.referti-zona-caricamento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xxl)
+             var(--spacing-lg);
+    background-color: var(--color-background);
+    border: 2px dashed var(--color-primary);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.referti-zona-caricamento > svg {
+    color: var(--color-primary);
+}
+
+.referti-zona-caricamento h3 {
+    font-size: 19px;
+}
+
+.referti-zona-caricamento p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* Campo di selezione del file */
+.referti-input-file {
+    width: 100%;
+    max-width: 420px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.referti-input-file::file-selector-button {
+    margin-right: var(--spacing-md);
+    padding: 10px 16px;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color var(--transition);
+}
+
+.referti-input-file::file-selector-button:hover {
+    background-color: var(--color-primary-light);
+}
+
+.referti-input-file:disabled::file-selector-button {
+    cursor: not-allowed;
+}
+
+
+/* Documento selezionato o già caricato */
+.referti-documento {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background-color: var(--color-primary-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.referti-documento > svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.referti-documento > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.referti-documento strong {
+    color: var(--color-secondary);
+    overflow-wrap: anywhere;
+}
+
+.referti-documento span {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.referti-documento > .btn {
+    flex-shrink: 0;
+    padding: 8px;
+}
+
+
+/* Conferma del paziente e della prestazione */
+.referti-conferma {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.referti-conferma input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: var(--color-primary);
+}
+
+.referti-conferma span {
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+
+    .referti-medico-filtri,
+    .referti-medico-dati {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .referti-zona-caricamento {
+        padding: var(--spacing-lg)
+                 var(--spacing-md);
+    }
+
+    .referti-documento {
+        padding: var(--spacing-md);
+    }
+
+    .referti-medico-selezione > .btn {
+        width: 100%;
+    }
+
+    .referti-input-file {
+        font-size: 12px;
+    }
+
+    .referti-input-file::file-selector-button {
+        margin-right: var(--spacing-sm);
+        padding: 8px 10px;
+    }  
+}

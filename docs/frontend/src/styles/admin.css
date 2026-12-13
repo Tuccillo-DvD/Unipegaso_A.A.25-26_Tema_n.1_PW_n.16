@@ -1,0 +1,422 @@
+/* Distribuzione degli utenti */
+.admin-distribuzione-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.admin-distribuzione {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.4fr);
+    align-items: center;
+    gap: var(--spacing-xxl);
+    padding: var(--spacing-lg) 0;
+}
+
+
+/* Grafico ad anello */
+.admin-grafico-contenitore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-grafico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+}
+
+.admin-grafico-centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 72%;
+    height: 72%;
+    background-color: var(--color-surface);
+    border-radius: 50%;
+}
+
+.admin-grafico-centro strong {
+    color: var(--color-secondary);
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.admin-grafico-centro span {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* Legenda del grafico */
+.admin-legenda {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.admin-legenda-elemento {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.admin-legenda-icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background-color: var(--color-background);
+    border-radius: var(--radius-md);
+}
+
+.admin-legenda-dati {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: var(--spacing-sm);
+}
+
+.admin-legenda-titolo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.admin-legenda-titolo strong {
+    color: var(--color-secondary);
+    font-size: 14px;
+}
+
+.admin-legenda-titolo span {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+
+/* Barre della distribuzione */
+.admin-barra {
+    width: 100%;
+    height: 9px;
+    background-color: var(--color-background);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.admin-barra-valore {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+/* Stato degli account */
+.admin-stato-account {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.admin-stato-riepilogo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.admin-stato-riepilogo > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.admin-stato-riepilogo strong {
+    font-size: 32px;
+    color: var(--color-secondary);
+}
+
+.admin-stato-numeri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.admin-barra-account {
+    display: flex;
+    width: 100%;
+    height: 22px;
+    background-color: var(--color-background);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.admin-barra-attivi {
+    background-color: var(--color-success);
+    height: 100%;
+}
+
+.admin-barra-inattivi {
+    background-color: var(--color-danger);
+    height: 100%;
+}
+
+.admin-stato-account > p {
+    font-size: 13px;
+}
+
+
+/* Ultimi utenti registrati */
+.admin-utenti-recenti {
+    min-width: 0;
+}
+
+.admin-utenti-recenti .data-table {
+    min-width: 680px;
+}
+
+.admin-utenti-recenti .data-table th {
+    white-space: nowrap;
+}
+
+.admin-utenti-recenti .data-table td {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.admin-utenti-recenti .data-table td strong {
+    color: var(--color-secondary);
+}
+
+
+/* Responsive design */
+@media (max-width: 1100px) {
+
+    .admin-distribuzione {
+        gap: var(--spacing-lg);
+    }
+
+    .admin-grafico {
+        width: 210px;
+    }
+
+    .admin-grafico-centro strong {
+        font-size: 36px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .admin-distribuzione {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-grafico {
+        width: 230px;
+    }
+
+    .admin-legenda {
+        gap: var(--spacing-md);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .admin-grafico {
+        width: 190px;
+    }
+
+    .admin-grafico-centro strong {
+        font-size: 30px;
+    }
+
+    .admin-grafico-centro span {
+        font-size: 12px;
+    }
+
+    .admin-stato-riepilogo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-stato-numeri {
+        gap: var(--spacing-md);
+    }
+
+    .admin-utenti-recenti {
+        padding: var(--spacing-md);
+    }
+
+}
+
+
+
+/* Colori associati ai ruoli */
+.admin-ruolo-paziente {
+    background-color: #e7f5f5;
+    color: #087e8b;
+}
+
+.admin-ruolo-medico {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.admin-ruolo-segreteria {
+    background-color: #fff7ed;
+    color: #b45309;
+}
+
+.admin-ruolo-amministratore {
+    background-color: #e2e8f0;
+    color: #16324f;
+}
+
+.admin-ruolo-altro {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+
+/* Ricerca e filtri */
+.admin-utenti-filtri {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.admin-utenti-filtri-griglia {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-md);
+}
+
+.admin-utenti-filtri-griglia .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.admin-utenti-filtri-griglia .form-control {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.admin-utenti-filtri > .btn {
+    align-self: flex-start;
+}
+
+
+/* Tabella degli utenti */
+.admin-utenti-tabella {
+    min-width: 0;
+    padding: var(--spacing-md);
+}
+
+.admin-utenti-tabella .data-table {
+    min-width: 1050px;
+}
+
+.admin-utenti-tabella .data-table th {
+    white-space: nowrap;
+}
+
+.admin-utenti-tabella .data-table td {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.admin-utente-email {
+    overflow-wrap: anywhere;
+    min-width: 160px;
+}
+
+.admin-utente-data {
+    white-space: nowrap;
+}
+
+
+/* Identità dell'utente */
+.admin-utente-identita {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.admin-utente-corrente {
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Pulsante di consultazione */
+.admin-dettaglio-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* Dettaglio utente */
+.admin-utente-dettaglio {
+    scroll-margin-top: calc(
+        var(--header-height) + 24px
+    );
+}
+
+.admin-dettaglio-stati {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+
+/* Responsive design */
+@media (max-width: 1300px) {
+
+    .admin-utenti-filtri-griglia {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .admin-utenti-filtri-griglia {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-utenti-filtri > .btn {
+        width: 100%;
+    }
+
+    .admin-utenti-tabella {
+        padding: var(--spacing-sm);
+    }
+
+    .admin-dettaglio-stati {
+        justify-content: center;
+    }
+}

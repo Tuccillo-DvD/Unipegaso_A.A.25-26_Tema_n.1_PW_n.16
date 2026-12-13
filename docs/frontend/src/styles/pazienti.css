@@ -1,0 +1,598 @@
+/* Riepilogo dei pazienti */
+.pazienti-riepilogo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.pazienti-riepilogo p {
+    color: var(--color-text-muted);
+}
+
+/* Filtri di ricerca */
+.pazienti-filtri {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+    align-items: end;
+    gap: var(--spacing-lg);
+}
+
+.pazienti-filtri .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.pazienti-risultati {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+/* Griglia dei pazienti */
+.griglia-pazienti {
+    display: grid;
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+/* Scheda del paziente */
+.scheda-paziente {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.scheda-paziente:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.scheda-paziente-selezionata {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+
+/* Avatar */
+.scheda-paziente-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+
+/* Identità del paziente */
+.scheda-paziente-identita {
+    min-width: 0;
+}
+
+.scheda-paziente-identita h2 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.scheda-paziente-identita > span {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+
+/* Data di nascita */
+.scheda-paziente-nascita {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.scheda-paziente-nascita > svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.scheda-paziente-nascita > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.scheda-paziente-nascita span {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.scheda-paziente-nascita strong {
+    color: var(--color-secondary);
+    font-size: 14px;
+}
+
+.scheda-paziente > .btn {
+    margin-top: auto;
+    font-size: 13px;
+}
+
+
+/* Dettaglio del paziente */
+.dettaglio-paziente {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    border-top: 4px solid var(--color-primary);
+}
+
+.dettaglio-paziente-intestazione {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.dettaglio-paziente-intestazione h2 {
+    font-size: 22px;
+}
+
+
+/* Intestazione anagrafica */
+.dettaglio-paziente-identita {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-md);
+}
+
+.dettaglio-paziente-identita .scheda-paziente-avatar {
+    width: 72px;
+    height: 72px;
+    background-color: var(--color-primary);
+    color: white;
+    font-size: 25px;
+}
+
+.dettaglio-paziente-identita h2 {
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+.dettaglio-paziente-identita p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* Statistiche del singolo paziente */
+.dettaglio-paziente-statistiche {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+.paziente-statistica {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+}
+
+.paziente-statistica strong {
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.paziente-statistica span {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.paziente-statistica-attive {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+}
+
+.paziente-statistica-passate {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+
+/* Storico delle prenotazioni */
+.paziente-storico {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.paziente-storico-elenco {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-md);
+}
+
+
+/* Scheda del singolo appuntamento */
+.paziente-appuntamento {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+    padding: var(--spacing-lg);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.paziente-appuntamento-titolo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.paziente-appuntamento-titolo > div {
+    min-width: 0;
+}
+
+.paziente-appuntamento-titolo h3 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.paziente-appuntamento-titolo .text-muted {
+    font-size: 12px;
+}
+
+.paziente-appuntamento-titolo .badge {
+    flex-shrink: 0;
+}
+
+.paziente-appuntamento-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.paziente-appuntamento-info > div {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.paziente-appuntamento-info svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.paziente-appuntamento > .btn {
+    margin-top: auto;
+    font-size: 14px;
+}
+
+.paziente-storico-vuoto {
+    padding: var(--spacing-lg);
+    background-color: var(--color-background);
+    border-radius: var(--radius-md);
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+
+/* Responsive design */
+@media (max-width: 1300px) {
+
+    .griglia-pazienti {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+}
+
+@media (max-width: 768px) {
+
+    .paziente-storico-elenco {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .griglia-pazienti,
+    .pazienti-filtri {
+        grid-template-columns: 1fr;
+    }
+
+    .dettaglio-paziente-intestazione {
+        flex-wrap: wrap;
+    }
+
+    .dettaglio-paziente-identita {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dettaglio-paziente-identita h2 {
+        font-size: 21px;
+    }
+
+    .dettaglio-paziente-statistiche {
+        gap: var(--spacing-sm);
+    }
+
+    .paziente-statistica {
+        padding: var(--spacing-md);
+    }
+
+    .paziente-appuntamento-titolo {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Statistiche generali */
+.anagrafica-statistiche {
+    display: grid;
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+
+/* Ricerca e filtri */
+.anagrafica-filtri {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.anagrafica-filtri-griglia {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+    align-items: end;
+    gap: var(--spacing-lg);
+}
+
+.anagrafica-filtri-griglia .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.anagrafica-filtri-griglia .form-control {
+    min-width: 0;
+}
+
+
+/* Tabella anagrafica */
+.anagrafica-tabella {
+    min-width: 0;
+    padding: var(--spacing-md);
+}
+
+.anagrafica-tabella .data-table {
+    min-width: 960px;
+}
+
+.anagrafica-tabella .data-table th {
+    white-space: nowrap;
+}
+
+.anagrafica-tabella .data-table td {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.anagrafica-riga-selezionata {
+    background-color: var(--color-primary-light);
+}
+
+.anagrafica-riga-selezionata td:first-child {
+    border-left: 3px solid var(--color-primary);
+}
+
+
+/* Nominativo */
+.anagrafica-nominativo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.anagrafica-nominativo strong {
+    color: var(--color-secondary);
+}
+
+.anagrafica-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.anagrafica-codice-fiscale {
+    white-space: nowrap;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+
+/* Azioni della tabella */
+.anagrafica-azioni {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.anagrafica-azioni .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* Dettaglio anagrafico */
+.anagrafica-dettaglio {
+    scroll-margin-top: calc(
+        var(--header-height) + 24px
+    );
+}
+
+.anagrafica-identita {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.anagrafica-sezione {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.anagrafica-griglia {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-md);
+    margin: 0;
+}
+
+
+/* Campo anagrafico */
+.anagrafica-campo {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.anagrafica-campo > svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.anagrafica-campo > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.anagrafica-campo dt {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.anagrafica-campo dd {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-secondary);
+    overflow-wrap: anywhere;
+}
+
+
+/* Azioni dettaglio */
+.anagrafica-dettaglio-azioni {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* Responsive design */
+@media (max-width: 1200px) {
+
+    .anagrafica-filtri-griglia {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+    .anagrafica-filtri-griglia > .form-group:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .anagrafica-statistiche {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+    .anagrafica-griglia {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .anagrafica-filtri-griglia,
+    .anagrafica-statistiche {
+        grid-template-columns: 1fr;
+    }
+
+    .anagrafica-identita {
+        align-items: center;
+    }
+
+    .anagrafica-tabella {
+        padding: var(--spacing-sm);
+    }
+
+    .anagrafica-dettaglio-azioni .btn {
+        width: 100%;
+    }
+}

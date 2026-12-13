@@ -1,0 +1,322 @@
+/* Intestazione della pagina */
+.contatti-hero {
+    background: linear-gradient(
+        135deg,
+        var(--color-primary-light),
+        var(--color-surface)
+    );
+    padding: 64px 0;
+}
+
+.contatti-sopratitolo {
+    display: inline-block;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--spacing-md);
+}
+
+.contatti-hero h1 {
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.3;
+    margin-bottom: var(--spacing-md);
+}
+
+.contatti-hero p {
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+
+/* Sezioni */
+.contatti-sezione {
+    background-color: var(--color-surface);
+    padding: 56px 0;
+}
+
+.contatti-alternativa {
+    background-color: var(--color-background);
+}
+
+.contatti-titolo {
+    margin-bottom: var(--spacing-xl);
+}
+
+.contatti-titolo h2 {
+    font-size: 30px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.contatti-titolo p {
+    color: var(--color-text-muted);
+}
+
+
+/* Schede contatti */
+.griglia-contatti {
+    display: grid;
+    grid-template-columns: repeat(
+        4,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+.scheda-contatto {
+    display: flex;
+    flex-direction: column;
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.scheda-contatto:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.contatti-icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.scheda-contatto h3 {
+    font-size: 20px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.scheda-contatto p {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+    flex: 1;
+}
+
+.scheda-contatto strong,
+.scheda-contatto a {
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Orari della segreteria */
+#orari-segreteria {
+    scroll-margin-top: calc(
+        var(--header-height) + 16px
+    );
+}
+
+.contatti-orari {
+    max-width: 800px;
+}
+
+.contatti-riga-orario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contatti-riga-orario:first-child {
+    padding-top: 0;
+}
+
+.contatti-riga-orario:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.contatti-nota {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    max-width: 800px;
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-light);
+    color: var(--color-secondary);
+    font-size: 14px;
+}
+
+.contatti-nota svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+
+/* FAQ */
+.contatti-faq {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    max-width: 900px;
+}
+
+.contatti-domanda {
+    padding: 0;
+}
+
+.contatti-domanda summary {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    list-style: none;
+    cursor: pointer;
+    padding: var(--spacing-lg);
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.contatti-domanda summary::-webkit-details-marker {
+    display: none;
+}
+
+.contatti-domanda summary > svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.contatti-domanda summary span {
+    flex: 1;
+}
+
+.contatti-domanda summary:hover {
+    color: var(--color-primary);
+}
+
+.contatti-domanda p {
+    padding:
+        0
+        var(--spacing-lg)
+        var(--spacing-lg);
+    color: var(--color-text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.contatti-freccia {
+    transition: transform var(--transition);
+}
+
+.contatti-domanda[open] .contatti-freccia {
+    transform: rotate(180deg);
+}
+
+
+/* Collegamento al catalogo */
+.contatti-invito {
+    background-color: var(--color-primary-light);
+    padding: var(--spacing-xxl) 0;
+}
+
+.contatti-invito-contenuto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+}
+
+.contatti-invito h2 {
+    font-size: 24px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.contatti-invito p {
+    color: var(--color-text-muted);
+}
+
+.contatti-invito .btn {
+    flex-shrink: 0;
+}
+
+
+/* Nota dimostrativa */
+.contatti-avvertenza {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.contatti-avvertenza svg {
+    flex-shrink: 0;
+}
+
+
+/* Responsive design */
+@media (max-width: 1050px) {
+
+    .griglia-contatti {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .contatti-hero,
+    .contatti-sezione {
+        padding: 40px 0;
+    }
+
+    .contatti-invito-contenuto {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .griglia-contatti {
+        grid-template-columns: 1fr;
+    }
+
+    .contatti-titolo h2 {
+        font-size: 25px;
+    }
+
+    .contatti-hero p {
+        font-size: 15px;
+    }
+
+    .contatti-domanda summary {
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .contatti-domanda p {
+        padding:
+            0
+            var(--spacing-md)
+            var(--spacing-md);
+    }
+
+    .contatti-invito .btn {
+        width: 100%;
+    }
+
+}

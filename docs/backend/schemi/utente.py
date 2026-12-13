@@ -19,6 +19,10 @@ class UtenteRead(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+class ProfiloRead(UtenteRead):
+    codice_fiscale: Optional[str] = None
+    data_nascita: Optional[date] = None
+    indirizzo: Optional[str] = None
 
 class PazienteRead(BaseModel):
     id_paziente: int

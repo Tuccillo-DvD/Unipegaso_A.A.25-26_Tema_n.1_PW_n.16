@@ -1,0 +1,113 @@
+.pagina-errore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65vh;
+    padding: var(--spacing-xxl)
+             var(--spacing-lg);
+    background-color: var(--color-background);
+}
+
+.pagina-errore-contenuto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 650px;
+    gap: var(--spacing-md);
+    text-align: center;
+}
+
+
+/* Icona principale */
+.pagina-errore-icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 108px;
+    height: 108px;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: 50%;
+}
+
+
+/* Codice di errore */
+.pagina-errore-codice {
+    color: var(--color-primary);
+    font-size: clamp(80px, 12vw, 130px);
+    font-weight: 800;
+    line-height: 1;
+}
+
+
+/* Titolo e descrizione */
+.pagina-errore h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--color-secondary);
+}
+
+.pagina-errore-descrizione {
+    max-width: 480px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+}
+
+
+/* Collegamenti */
+.pagina-errore-azioni {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+
+/* Assistenza */
+.pagina-errore-assistenza {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.pagina-errore-assistenza a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 600;
+}
+
+
+/* Responsive design */
+@media (max-width: 600px) {
+
+    .pagina-errore {
+        min-height: 60vh;
+        padding: var(--spacing-xl)
+                 var(--spacing-md);
+    }
+
+    .pagina-errore-icona {
+        width: 88px;
+        height: 88px;
+    }
+
+    .pagina-errore-azioni {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .pagina-errore-azioni .btn {
+        width: 100%;
+    }
+
+    .pagina-errore-descrizione {
+        font-size: 14px;
+    }
+
+}

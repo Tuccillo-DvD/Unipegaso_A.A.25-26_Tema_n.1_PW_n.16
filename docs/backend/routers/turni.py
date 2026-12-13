@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Optional
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 
 from database import get_db
@@ -10,6 +10,7 @@ from routers.prenotazioni import _errore_http
 from schemi.turno import TurnoCreate, TurnoRead
 from services import turno as turno_service
 from services.prenotazione import ErroreServizio
+from modelli import Utente
 
 router = APIRouter(prefix="/turni", tags=["Turni"])
 
@@ -17,15 +18,30 @@ router = APIRouter(prefix="/turni", tags=["Turni"])
 @router.get(
     "",
     response_model=list[TurnoRead],
-    dependencies=[Depends(get_utente_corrente)],
 )
 def elenco_turni(
     id_medico: Optional[int] = None,
     dal: Optional[date] = None,
     db: Session = Depends(get_db),
+    utente: Utente = Depends(get_utente_corrente),
 ):
-    """Turni dei medici dalla data indicata"""
-    return turno_service.elenco_turni(db, id_medico, dal)
+    """Consultazione dei turni dei medici"""
+    if utente.ruolo == "MEDICO":
+        if (
+
+            id_medico is not None
+            and id_medico != utente.id_utente
+        ):
+            raise HTTPException(
+                status_code=403,
+                detail="Non puoi consultare i turni di altri medici"
+            )
+        id_medico = utente.id_utente
+    return turno_service.elenco_turni(
+        db,
+        id_medico,
+        dal
+    )
 
 
 @router.post(

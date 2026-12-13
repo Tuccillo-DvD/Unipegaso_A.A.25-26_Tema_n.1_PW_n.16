@@ -1,0 +1,717 @@
+.prenotazione-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(300px, 1fr);
+
+    align-items: start;
+    gap: var(--spacing-lg);
+}
+
+.prenotazione-modulo,
+.prenotazione-laterale {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.prenotazione-laterale {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+}
+
+
+/* Titoli delle sezioni */
+.prenotazione-titolo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.prenotazione-titolo h2 {
+    font-size: 20px;
+}
+
+.prenotazione-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 700;
+}
+
+
+/* Informazioni sull'esame */
+.prenotazione-esame {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-light);
+}
+
+.prenotazione-esame > svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.prenotazione-esame > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.prenotazione-esame h3 {
+    font-size: 18px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.prenotazione-esame p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.prenotazione-esame-dati {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.prenotazione-esame-dati span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.prenotazione-esame-dati strong {
+    color: var(--color-primary);
+    font-size: 21px;
+}
+
+
+/* Selezione degli orari */
+.prenotazione-orari-nota {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.prenotazione-orari {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(95px, 1fr)
+    );
+
+    gap: var(--spacing-sm);
+}
+
+.prenotazione-orario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: 12px 8px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.prenotazione-orario:hover {
+    background-color: var(--color-primary-light);
+}
+
+.prenotazione-orario.selezionato {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+
+/* Riepilogo */
+.prenotazione-riepilogo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.prenotazione-riepilogo > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    font-size: 14px;
+}
+
+.prenotazione-riepilogo > div > span {
+    color: var(--color-text-muted);
+}
+
+.prenotazione-riepilogo strong {
+    color: var(--color-secondary);
+    text-align: right;
+}
+
+.prenotazione-totale {
+    padding-top: var(--spacing-lg);
+    margin-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-border);
+}
+
+.prenotazione-totale strong {
+    color: var(--color-primary);
+    font-size: 23px;
+}
+
+
+/* Informazioni aggiuntive */
+.prenotazione-nota {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-light);
+    color: var(--color-secondary);
+    font-size: 13px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.prenotazione-nota svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.prenotazione-sicurezza {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.prenotazione-sicurezza svg {
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+.prenotazione-avviso {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+}
+
+.prenotazione-avviso > svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.prenotazione-avviso h3 {
+    font-size: 16px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.prenotazione-avviso p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* Messaggi di errore */
+.prenotazione-errore {
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* Prenotazione completata */
+.prenotazione-successo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+}
+
+.prenotazione-successo-icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    background-color: #dcfce7;
+    color: var(--color-success);
+    border-radius: 50%;
+}
+
+.prenotazione-successo h2 {
+    font-size: 26px;
+    text-align: center;
+}
+
+.prenotazione-successo > p {
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.prenotazione-successo .prenotazione-riepilogo {
+    width: 100%;
+    padding: var(--spacing-lg);
+    margin-bottom: 0;
+    background-color: var(--color-background);
+    border-radius: var(--radius-md);
+}
+
+.prenotazione-successo > .messaggio {
+    width: 100%;
+}
+
+.prenotazione-successo-azioni {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+
+/* Responsive design */
+@media (max-width: 1200px) {
+
+    .prenotazione-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .prenotazione-laterale {
+        position: static;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .prenotazione-titolo h2 {
+        font-size: 18px;
+    }
+
+    .prenotazione-orari {
+        grid-template-columns: repeat(
+            3,
+            minmax(0, 1fr)
+        );
+    }
+
+    .prenotazione-orario {
+        font-size: 13px;
+    }
+
+    .prenotazione-successo {
+        padding: var(--spacing-lg);
+    }
+
+    .prenotazione-successo-azioni {
+        width: 100%;
+    }
+
+    .prenotazione-successo-azioni .btn {
+        width: 100%;
+    }
+}
+
+
+/* Elenco delle prenotazioni */
+.elenco-prenotazioni-titolo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+}
+
+.elenco-prenotazioni-titolo .btn {
+    flex-shrink: 0;
+}
+
+
+/* Filtri */
+.elenco-prenotazioni-filtri {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+}
+
+.elenco-prenotazioni-filtri .form-group {
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 320px;
+}
+
+.elenco-prenotazioni-filtri > p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+
+/* Elenco prenotazioni */
+.elenco-prenotazioni {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+
+/* Scheda della prenotazione */
+.scheda-prenotazione {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.scheda-prenotazione-intestazione {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.scheda-prenotazione-intestazione > span:first-child {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.scheda-prenotazione h2 {
+    font-size: 21px;
+}
+
+.scheda-prenotazione-dati {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.scheda-prenotazione-dati > div {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-muted);
+    font-size: 15px;
+}
+
+.scheda-prenotazione-dati svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+
+/* Azioni della prenotazione */
+.scheda-prenotazione-azioni {
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+}
+
+.scheda-prenotazione-azioni .btn {
+    font-size: 14px;
+}
+
+.scheda-prenotazione-avviso {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background-color: #fef3c7;
+    color: #92400e;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.scheda-prenotazione-avviso svg {
+    flex-shrink: 0;
+}
+
+
+/* Finestra di annullamento */
+.annullamento-sfondo {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.annullamento-finestra {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    width: 100%;
+    max-width: 500px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.annullamento-icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: #fee2e2;
+    color: var(--color-danger);
+}
+
+.annullamento-finestra h2 {
+    text-align: center;
+    font-size: 24px;
+}
+
+.annullamento-finestra > p {
+    color: var(--color-text-muted);
+    text-align: center;
+    font-size: 15px;
+}
+
+.annullamento-riepilogo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    background-color: var(--color-background);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+}
+
+.annullamento-riepilogo strong {
+    color: var(--color-secondary);
+}
+
+.annullamento-riepilogo span {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.annullamento-azioni {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .elenco-prenotazioni {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .elenco-prenotazioni-titolo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .elenco-prenotazioni-filtri {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .elenco-prenotazioni-filtri .form-group {
+        max-width: none;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .elenco-prenotazioni-titolo .btn,
+    .scheda-prenotazione-azioni .btn,
+    .annullamento-azioni .btn {
+        width: 100%;
+    }
+
+    .annullamento-finestra {
+        padding: var(--spacing-lg);
+    }
+
+    .annullamento-finestra h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* Risultati della ricerca dei pazienti */
+.segreteria-pazienti-risultati {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* Paziente selezionato */
+.segreteria-paziente-selezionato {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--color-primary-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.segreteria-paziente-icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+}
+
+.segreteria-paziente-selezionato > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.segreteria-paziente-selezionato h3 {
+    font-size: 18px;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-xs);
+    overflow-wrap: anywhere;
+}
+
+.segreteria-paziente-selezionato p {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.segreteria-paziente-selezionato > svg {
+    flex-shrink: 0;
+}
+
+
+/* Collegamento all'anagrafica */
+.segreteria-link-anagrafica {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Disponibilità degli orari */
+.segreteria-disponibilita {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.segreteria-disponibilita h3 {
+    font-size: 18px;
+}
+
+.segreteria-disponibilita > p {
+    font-size: 14px;
+}
+
+
+/* Dati della prenotazione confermata */
+.segreteria-conferma-dati {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-md);
+    width: 100%;
+    margin: var(--spacing-lg) 0;
+}
+
+.segreteria-conferma-dati > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md);
+    text-align: left;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.segreteria-conferma-dati dt {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.segreteria-conferma-dati dd {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Responsive design */
+@media (max-width: 600px) {
+
+    .segreteria-conferma-dati {
+        grid-template-columns: 1fr;
+    }
+
+    .segreteria-paziente-selezionato {
+        gap: var(--spacing-sm);
+    }
+
+    .segreteria-paziente-icona {
+        width: 40px;
+        height: 40px;
+    }
+
+    .segreteria-paziente-selezionato h3 {
+        font-size: 16px;
+    }
+
+    .segreteria-link-anagrafica {
+        font-size: 13px;
+    }
+
+}

@@ -1,0 +1,165 @@
+/* Filtri temporali */
+.turni-filtri {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.turni-filtri-date {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+.turni-filtri-date .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.turni-filtri-azioni {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+
+/* Prossimo turno */
+.prossimo-turno {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    background: linear-gradient(
+        135deg,
+        var(--color-primary-light),
+        var(--color-surface)
+    );
+    border-left: 4px solid var(--color-primary);
+}
+
+.prossimo-turno-dati {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.prossimo-turno-dati h3 {
+    font-size: 24px;
+    color: var(--color-secondary);
+    text-transform: capitalize;
+}
+
+.prossimo-turno-dati > div {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.prossimo-turno-dati svg {
+    color: var(--color-primary);
+}
+
+.prossimo-turno-dati strong {
+    color: var(--color-secondary);
+    font-size: 20px;
+}
+
+.prossimo-turno-dati p {
+    color: var(--color-text-muted);
+}
+
+
+/* Tabella dei turni */
+.turni-tabella {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.turni-tabella .data-table {
+    min-width: 700px;
+}
+
+.turni-tabella .data-table th,
+.turni-tabella .data-table td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.turni-tabella .data-table td {
+    font-size: 14px;
+}
+
+
+/* Informazioni sui turni */
+.turni-risultati {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.turno-giorno {
+    text-transform: capitalize;
+}
+
+.turno-durata {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+
+/* Evidenziazione del giorno corrente */
+.turni-tabella .data-table tbody tr.turno-oggi {
+    background-color: var(--color-primary-light);
+}
+
+.turni-tabella .data-table tbody tr.turno-oggi td:first-child {
+    border-left: 3px solid var(--color-primary);
+}
+
+
+/* Stati temporali dei turni */
+.turno-programmato {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.turno-in-corso {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.turno-terminato {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+
+/* Responsive design */
+@media (max-width: 600px) {
+
+    .turni-filtri-date {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .turni-filtri-azioni {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .prossimo-turno-dati h3 {
+        font-size: 21px;
+    }
+
+    .prossimo-turno-dati strong {
+        font-size: 18px;
+    }
+
+    .turni-tabella {
+        padding: var(--spacing-md);
+    }
+}

@@ -4,16 +4,28 @@ from sqlalchemy.orm import Session
 from database import get_db
 from dipendenze import get_utente_corrente, richiedi_ruoli
 from modelli import Utente
-from schemi.utente import UtenteRead, PazienteRead, PazienteMedicoRead, PazienteMedicoDettaglioRead
+from schemi.utente import UtenteRead, PazienteRead, ProfiloRead, PazienteMedicoRead, PazienteMedicoDettaglioRead
 from services import utente as utente_service
 
 router = APIRouter(prefix="/utenti", tags=["Utenti"])
 
 
-@router.get("/me", response_model=UtenteRead)
+@router.get("/me", response_model=ProfiloRead)
 def profilo_corrente(utente: Utente = Depends(get_utente_corrente)):
-    """Dati dell'utente che ha effettuato l'accesso (qualsiasi ruolo)"""
-    return utente
+    """Restituisce il profilo personale dell'utente autenticato"""
+    profilo = UtenteRead.model_validate(
+        utente
+    ).model_dump()
+    if utente.ruolo == "PAZIENTE":
+        paziente = utente.paziente
+        if paziente is not None:
+            profilo.update({
+
+                "codice_fiscale": paziente.codice_fiscale,
+                "data_nascita": paziente.data_nascita,
+                "indirizzo": paziente.indirizzo,
+            })
+    return ProfiloRead(**profilo)
 
 
 @router.get(

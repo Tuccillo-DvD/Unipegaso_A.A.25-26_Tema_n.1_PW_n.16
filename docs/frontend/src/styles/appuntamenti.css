@@ -1,0 +1,278 @@
+/* Intestazione degli appuntamenti */
+.appuntamenti-intestazione {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+}
+
+.appuntamenti-intestazione > .btn {
+    flex-shrink: 0;
+}
+
+
+/* Filtri di ricerca */
+.appuntamenti-filtri {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+    align-items: end;
+    gap: var(--spacing-lg);
+}
+
+.appuntamenti-filtri .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.appuntamenti-filtri .form-control {
+    min-width: 0;
+}
+
+.appuntamenti-filtri-azioni {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+
+/* Numero dei risultati */
+.appuntamenti-risultati {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+
+/* Tabella degli appuntamenti */
+.appuntamenti-tabella {
+    padding: var(--spacing-md);
+    min-width: 0;
+}
+
+.appuntamenti-tabella .data-table {
+    min-width: 850px;
+}
+
+.appuntamenti-tabella .data-table th {
+    white-space: nowrap;
+}
+
+.appuntamenti-tabella .data-table td {
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+
+/* Informazioni degli appuntamenti */
+.appuntamento-id {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.appuntamento-paziente {
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.appuntamento-data {
+    white-space: nowrap;
+}
+
+.appuntamento-orario {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    white-space: nowrap;
+    color: var(--color-secondary);
+    font-size: 13px;
+}
+
+.appuntamento-orario svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+
+/* Pulsanti delle azioni */
+.appuntamento-azione {
+    padding: 8px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* Informazioni operative */
+.appuntamenti-nota {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-md);
+}
+
+.appuntamenti-nota > svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.appuntamenti-nota h3 {
+    font-size: 17px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.appuntamenti-nota p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.appuntamenti-nota .btn {
+    margin-top: var(--spacing-md);
+}
+
+
+/* Responsive design */
+@media (max-width: 1100px) {
+
+    .appuntamenti-filtri {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+    .appuntamenti-filtri > .form-group:first-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 600px) {
+    .appuntamenti-intestazione {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .appuntamenti-filtri {
+        grid-template-columns: 1fr;
+    }
+
+    .appuntamenti-filtri-azioni {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .appuntamenti-intestazione > .btn,
+    .appuntamenti-nota .btn {
+        width: 100%;
+    }
+
+    .appuntamenti-tabella {
+        padding: var(--spacing-sm);
+    }
+}
+
+
+/* Pulsanti dell'intestazione */
+.segreteria-prenotazioni-azioni {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+
+/* Modulo dei filtri */
+.segreteria-prenotazioni-filtri {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.segreteria-filtri-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.segreteria-filtri-griglia {
+    display: grid;
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+    gap: var(--spacing-lg);
+}
+
+.segreteria-filtri-griglia .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.segreteria-filtri-griglia .form-control {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* Tabella generale delle prenotazioni */
+.segreteria-prenotazioni-tabella .data-table {
+    min-width: 1050px;
+}
+
+
+/* Pulsante di annullamento */
+.segreteria-annulla-btn {
+    padding: 8px 12px;
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.segreteria-annulla-btn:hover:not(:disabled) {
+    background-color: #fee2e2;
+    color: var(--color-danger);
+}
+
+
+/* Responsive design */
+@media (max-width: 1250px) {
+
+    .segreteria-filtri-griglia {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+}
+
+@media (max-width: 900px) {
+
+    .segreteria-prenotazioni-azioni {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .segreteria-filtri-griglia {
+        grid-template-columns: 1fr;
+    }
+
+    .segreteria-prenotazioni-azioni {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .segreteria-prenotazioni-azioni > .btn {
+        width: 100%;
+    }
+}
