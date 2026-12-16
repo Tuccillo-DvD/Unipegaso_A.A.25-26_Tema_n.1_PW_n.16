@@ -1,0 +1,13 @@
+﻿test;metodo;endpoint;ruolo;stato_test;richieste_previste;richieste_eseguite;successi;fallimenti;successo_percentuale;media_ms;mediana_ms;minimo_ms;massimo_ms;p95_ms;deviazione_standard_ms
+Autenticazione;POST;/auth/login;PAZIENTE;COMPLETATO;3;3;3;0;100,000;30,768;30,737;30,526;31,040;31,040;0,258
+Profilo personale;GET;/utenti/me;PAZIENTE;COMPLETATO;3;3;3;0;100,000;12,025;15,183;3,155;17,738;17,738;7,787
+Catalogo esami;GET;/esami;PUBBLICO;COMPLETATO;3;3;3;0;100,000;15,210;15,230;15,137;15,262;15,262;0,065
+Elenco medici;GET;/medici;PUBBLICO;COMPLETATO;3;3;3;0;100,000;25,181;30,063;15,032;30,448;30,448;8,791
+Ricerca disponibilita;GET;/prenotazioni/disponibilita?id_esame=5&data_appuntamento=2027-01-01;PAZIENTE;COMPLETATO;3;3;3;0;100,000;29,826;30,500;28,389;30,589;30,589;1,245
+Prenotazioni paziente;GET;/prenotazioni/mie;PAZIENTE;COMPLETATO;3;3;3;0;100,000;13,345;17,581;3,574;18,880;18,880;8,487
+Appuntamenti medico;GET;/prenotazioni/mie;MEDICO;COMPLETATO;3;3;3;0;100,000;11,450;3,928;3,862;26,560;26,560;13,086
+Gestione prenotazioni;GET;/prenotazioni;SEGRETERIA;COMPLETATO;3;3;3;0;100,000;30,523;30,691;29,412;31,466;31,466;1,037
+Anagrafica pazienti;GET;/utenti/pazienti;SEGRETERIA;COMPLETATO;3;3;3;0;100,000;14,724;15,108;13,899;15,167;15,167;0,716
+Elenco utenti;GET;/utenti;ADMIN;COMPLETATO;3;3;3;0;100,000;15,033;14,996;14,972;15,130;15,130;0,085
+Consultazione turni;GET;/turni?id_medico=51&dal=2027-01-01;MEDICO;COMPLETATO;3;3;3;0;100,000;18,608;16,311;15,783;23,731;23,731;4,444
+Download referto;GET;/prenotazioni/2/referto;PAZIENTE;RISCALDAMENTO_FALLITO;3;0;0;0;;;;;;;

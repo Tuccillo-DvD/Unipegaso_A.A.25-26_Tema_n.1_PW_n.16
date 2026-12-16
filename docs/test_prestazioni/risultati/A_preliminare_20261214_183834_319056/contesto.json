@@ -1,0 +1,18 @@
+{
+    "scenario": "A_preliminare",
+    "data_esecuzione": "2026-12-14T18:38:34.319537+01:00",
+    "sistema_operativo": "Windows-10-10.0.19045-SP0",
+    "processore": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+    "python": "3.13.17",
+    "server": "http://127.0.0.1:8000",
+    "richieste_lettura": 100,
+    "richieste_login": 20,
+    "riscaldamento": 5,
+    "timeout_secondi": 10,
+    "modalita": "sequenziale",
+    "connessione": "nuova connessione per richiesta",
+    "id_esame": 1,
+    "data_appuntamento": "2027-01-01",
+    "id_medico": 10,
+    "id_prenotazione_referto": 3
+}
