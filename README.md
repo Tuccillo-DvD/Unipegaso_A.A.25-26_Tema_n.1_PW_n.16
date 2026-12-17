@@ -87,7 +87,6 @@ Successivamente al login si viene reindirizzati alla propria dashboard.
 
 L'applicazione consente ad un paziente di annullare autonomamente un appuntamento fino a 48 ore prima, dopodichè per annullarlo dovrà contattare
 la segreteria che valuterà la richiesta. Dopo l'annullamento lo stato della prenotazione passa a 'ANNULLATA' e viene liberato l'intervallo temporale.
-![Gestione_prenotazioni_della_segreteria](docs/screenshot_secondari/Gestione_prenotazioni_della_segreteria.JPG)
 ![Annullamento_prenotazione1](docs/screenshot_secondari/Annullamento_prenotazione1.JPG)
 ![Annullamento_prenotazione2](docs/screenshot_secondari/Annullamento_prenotazione2.JPG)
 ![Swagger_annullamento](docs/screenshot_secondari/Swagger_annullamento.JPG)
@@ -96,7 +95,6 @@ la segreteria che valuterà la richiesta. Dopo l'annullamento lo stato della pre
 
 Il medico assegnato ad una prenotazione potrà caricare il referto tramite documento PDF, dopo il quale lo stato della prenotazione diventa 'COMPLETATA'
 e il paziente vedrà il referto nella sua area personale e potrà scaricarlo.
-![Caricamento_pubblicazione_del_referto](docs/screenshot_secondari/Caricamento_pubblicazione_del_referto.JPG)
 ![Caricamento_referto](docs/screenshot_secondari/Caricamento_referto.JPG)
 ![Referto_paziente](docs/screenshot_secondari/Referto_paziente.JPG)
 ![Swagger_referto1](docs/screenshot_secondari/Swagger_referto1.JPG)
