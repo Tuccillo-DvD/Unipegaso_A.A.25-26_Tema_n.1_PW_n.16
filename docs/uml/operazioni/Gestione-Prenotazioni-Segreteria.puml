@@ -35,25 +35,6 @@ if (Tipo di operazione?) then (Nuova prenotazione)
     endif
   endif
 
-elseif (Modifica prenotazione)
-  |Segreteria|
-  :Seleziona la prenotazione;
-  :Modifica i dati desiderati;
-
-  |Sistema|
-  :Verifica i nuovi dati;
-  :Controlla la disponibilità\nse cambia data, orario o esame;
-  if (Nuovi dati validi e disponibili?) then (No)
-    :Rifiuta la modifica;
-    :Comunica il motivo;
-    stop
-  else (Sì)
-    :Aggiorna la prenotazione;
-    :Registra la modifica;
-    :Conferma l'aggiornamento;
-    stop
-  endif
-
 else (Annullamento)
   |Segreteria|
   :Seleziona la prenotazione;
