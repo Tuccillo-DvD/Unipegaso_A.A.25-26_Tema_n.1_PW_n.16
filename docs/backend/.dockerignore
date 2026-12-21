@@ -1,0 +1,25 @@
+# Ambienti virtuali
+venv/
+.venv/
+
+# Cache Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.pytest_cache/
+
+# Variabili d'ambiente riservate
+.env
+.env.*
+!.env.example
+
+# Referti locali
+archivio_referti/
+
+# Versionamento
+.git/
+.gitignore
+
+# File temporanei
+*.log
+*.tmp

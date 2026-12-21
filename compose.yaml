@@ -1,0 +1,59 @@
+name: cpd-pio-x
+
+services:
+  database:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cpd_pio_x
+      POSTGRES_USER: cpd_user
+      POSTGRES_PASSWORD: cpd_demo_password
+    volumes:
+      - dati_postgresql:/var/lib/postgresql
+      - ./docker/database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cpd_user -d cpd_pio_x -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./docs/backend
+    image: cpd-pio-x-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: database
+      DB_PORT: "5432"
+      DB_NAME: cpd_pio_x
+      DB_USER: cpd_user
+      DB_PASSWORD: cpd_demo_password
+      SECRET_KEY: cpd-pio-x-demo-local-secret-key-2027
+      REFERTI_DIR: /app/archivio_referti
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - archivio_referti:/app/archivio_referti
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/salute/db', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  frontend:
+    build: ./docs/frontend
+    image: cpd-pio-x-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://127.0.0.1:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  dati_postgresql:
+  archivio_referti:

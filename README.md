@@ -6,6 +6,57 @@ della disponibilità e l'assegnazione automatica di un medico specializzato. L'a
 Segreteria e Amministratore, ciascun utente avrà accesso ad una dashboard personalizzata per il proprio ruolo dove sono presenti dei collegamenti
 rapidi alle varie operazioni possibili. 
 
+## Installazione e avvio dell'applicazione
+La Piattaforma CPD PIO X può essere installata ed eseguita
+localmente mediante Docker Compose, senza configurare
+manualmente il frontend, il backend e il database.
+
+### Prerequisiti
+- Docker Desktop con Docker Compose.
+- Connessione Internet per il primo avvio.
+- Browser web.
+
+Docker Desktop è scaricabile dal sito ufficiale:
+https://www.docker.com/products/docker-desktop/
+
+### Download del progetto
+1. Selezionare il pulsante `Code` nella repository GitHub.
+2. Selezionare `Download ZIP`.
+3. Estrarre completamente l'archivio scaricato.
+4. Aprire la cartella principale del progetto.
+
+### Avvio rapido su Windows
+1. Avviare Docker Desktop e attendere che sia operativo.
+2. Eseguire il file `avvia.bat` con un doppio clic.
+3. Attendere il completamento dell'avvio.
+
+Il primo avvio potrebbe richiedere alcuni minuti per il
+download delle immagini e l'installazione delle dipendenze.
+Al termine verranno aperte automaticamente nel browser
+l'applicazione web e la documentazione Swagger.
+
+### Avvio tramite terminale
+In alternativa, dalla cartella principale del progetto,
+eseguire:
+docker compose up --build -d --wait
+
+### Inizializzazione del database
+Al primo avvio il database PostgreSQL viene inizializzato
+automaticamente mediante gli script SQL presenti nella
+cartella `docker/database`.
+L'ambiente contiene dati fittizi a scopo dimostrativo,
+comprendenti utenti, medici, specializzazioni, esami
+e turni dei medici relativi a gennaio 2027.
+Per verificare le funzionalità di ricerca delle disponibilità
+e prenotazione, selezionare una data futura compresa nel
+periodo per il quale sono stati predisposti i turni.
+
+### Arresto dell'applicazione
+Su Windows, eseguire il file `arresta.bat` con un doppio clic.
+In alternativa, utilizzare il comando:
+docker compose down
+
+
 ## Funzionalità della piattaforma
 Un paziente può prenotare un esame autonomamente senza bisogno di contattare la segreteria, basta andare nella sezione apposita e compilare i campi.
 
